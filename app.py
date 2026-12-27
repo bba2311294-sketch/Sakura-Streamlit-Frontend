@@ -66,8 +66,10 @@ div[data-baseweb="popover"] li:hover { background:#262626 !important; }
 .stApp [data-testid="stCode"] pre, .stApp [data-testid="stCode"] code {
     background:#111111; color:var(--ink); }
 .stApp .section h2, .stApp .section h2 span { color:#FFFFFF !important; }
-.stApp [data-tag] { background:#333333 !important; }
-.stApp [data-tag] * { color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; }
+.stApp [data-tag], .stApp [data-baseweb="tag"],
+.stApp [data-testid="stMultiSelectTagsContainer"] [aria-label="Selected values"] > span { background:#333333 !important; }
+.stApp [data-tag] *, .stApp [data-baseweb="tag"] *,
+.stApp [data-testid="stMultiSelectTagsContainer"] [aria-label="Selected values"] * { color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; }
 </style>
 """, unsafe_allow_html=True)
 
