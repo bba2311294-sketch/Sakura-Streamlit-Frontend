@@ -65,7 +65,10 @@ div[data-baseweb="popover"] li:hover { background:#262626 !important; }
 .stApp span[data-baseweb="tag"] { background:#333333; }
 .stApp [data-testid="stCode"] pre, .stApp [data-testid="stCode"] code {
     background:#111111; color:var(--ink); }
-.stApp .section h2, .stApp .section h2 span { color:#FFFFFF !important; }</style>
+.stApp .section h2, .stApp .section h2 span { color:#FFFFFF !important; }
+.stApp [data-tag] { background:#333333 !important; }
+.stApp [data-tag] * { color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; }
+</style>
 """, unsafe_allow_html=True)
 
 
