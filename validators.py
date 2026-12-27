@@ -1,0 +1,22 @@
+def validate_inputs(quote_id, client_name, client_email, budget_text):
+    errors = []
+
+    if quote_id.strip() == "":
+        errors.append("Quote ID cannot be empty.")
+    elif not quote_id.upper().startswith("SQ-"):
+        errors.append("Quote ID should start with SQ- (example: SQ-021).")
+
+    if client_name.strip() == "":
+        errors.append("Client Name cannot be empty.")
+
+    if "@" not in client_email or "." not in client_email:
+        errors.append("Please enter a valid email address.")
+
+    try:
+        budget = float(budget_text)
+        if budget < 0:
+            errors.append("Budget cannot be negative.")
+    except ValueError:
+        errors.append("Budget must be a number (example: 50000).")
+
+    return errors
