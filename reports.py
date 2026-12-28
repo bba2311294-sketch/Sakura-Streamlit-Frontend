@@ -35,18 +35,31 @@ def show_reports():
     addons = df.assign(Addon=df.Addon.str.split(", ")).explode("Addon")
     chart(addons.groupby("Addon").Status.apply(rate), "Conversion by add-on", "%", color="#8B5CF6")
 
-    fig, ax = plt.subplots()
-    ax.pie(
-        status_counts.values,
-        labels=status_counts.index,
-        autopct="%1.1f%%",
-        startangle=90,
-        colors=[STATUS_COLORS.get(k, "#4C72B0") for k in status_counts.index],
-    )
-    ax.set_title("Quotes share by status")
-    fig.tight_layout()
-    st.pyplot(fig)
-    plt.close(fig)
+fig, ax = plt.subplots()
+ax.pie(
+    status_counts.values,
+    labels=status_counts.index,
+    autopct="%1.1f%%",
+    startangle=90,
+    colors=[STATUS_COLORS.get(k, "#4C72B0") for k in status_counts.index],
+)
+ax.set_title("Quotes share by status")
+fig.tight_layout()
+st.pyplot(fig)
+plt.close(fig)
+
+fig, ax = plt.subplots()
+ax.pie(
+    accepted_by_cat.values,
+    labels=accepted_by_cat.index,
+    autopct="%1.1f%%",
+    startangle=90,
+    colors=CATEGORY_COLORS[: len(accepted_by_cat)],
+)
+ax.set_title("Accepted revenue share by category (PKR)")
+fig.tight_layout()
+st.pyplot(fig)
+plt.close(fig)
 
     qid = st.selectbox("Quote to update", df.Quote_ID)
     new = st.selectbox("New status", ["Accepted", "Pending", "Rejected"])
