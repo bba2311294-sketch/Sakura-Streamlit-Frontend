@@ -4,6 +4,7 @@ from models import SERVICE_PACKAGES, ADD_ONS, ClientQuote
 from validators import validate_inputs
 from database import next_id, save_quote
 from reports import show_reports
+from github_sync import push_csv
 
 st.set_page_config(page_title="Sakura Design Agency", page_icon="favicon.png", layout="centered")
 
@@ -137,6 +138,7 @@ if st.button("Generate quote", type="primary", width="stretch"):
         except ValueError as e:
             st.error(str(e))
         else:
+            push_csv()
             # Saved so the quote survives reruns (e.g. clicking Download)
             st.session_state.result = {
                 "inputs": inputs,
