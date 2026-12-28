@@ -17,7 +17,7 @@ def update_status(quote_id, status):
     df = load_quotes()
     df.loc[df["Quote_ID"] == quote_id, "Status"] = status
     df.to_csv(CSV, index=False)
-  if "quote_id" not in st.session_state:
+if "quote_id" not in st.session_state:
     st.session_state.quote_id = next_id()
 quote_id = st.text_input("Quote ID", key="quote_id")
 st.button("New quote", on_click=lambda: st.session_state.update(quote_id=next_id()))
