@@ -39,7 +39,7 @@ SERVICE_PACKAGES = {
 }
 #Addons
 ADD_ONS = {
-    "Stationery": 8000.0,
+    "Stationery Set": 8000.0,
     "Rush Delivery": 10000.0,
     "Social Media Kit": 12000.0,
     "Brand Guidelines": 15000.0,

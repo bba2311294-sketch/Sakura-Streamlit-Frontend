@@ -1,3 +1,6 @@
+import math
+
+
 def validate_inputs(quote_id, client_name, client_email, budget_text):
     errors = []
 
@@ -14,8 +17,8 @@ def validate_inputs(quote_id, client_name, client_email, budget_text):
 
     try:
         budget = float(budget_text)
-        if budget < 0:
-            errors.append("Budget cannot be negative.")
+        if not math.isfinite(budget) or budget < 0:
+            errors.append("Budget must be 0 or more.")
     except ValueError:
         errors.append("Budget must be a number (example: 50000).")
 

@@ -2,6 +2,8 @@ import streamlit as st
 from datetime import date
 from models import SERVICE_PACKAGES, ADD_ONS, ClientQuote
 from validators import validate_inputs
+from database import next_id, save_quote
+from reports import show_reports
 
 st.set_page_config(page_title="Sakura Design Agency", page_icon="favicon.png", layout="centered")
 
@@ -93,7 +95,10 @@ st.markdown(f"""
 section("01", "Client details")
 col1, col2 = st.columns(2)
 with col1:
-    quote_id = st.text_input("Quote ID", value="SQ-021")
+    if "quote_id" not in st.session_state:
+        st.session_state.quote_id = next_id()
+    quote_id = st.text_input("Quote ID", key="quote_id")
+    st.button("New quote", on_click=lambda: st.session_state.update(quote_id=next_id()))
     client_name = st.text_input("Client name", placeholder="e.g., Noor Bakehouse")
     client_email = st.text_input("Client email", placeholder="e.g., noor@email.com")
 with col2:
@@ -125,16 +130,21 @@ if st.button("Generate quote", type="primary", width="stretch"):
             selected_addons=selected_addons,
             status=status,
             client_budget=budget,
-            created_at=order_date.strftime("%d-%m-%y"),
+            created_at=order_date.isoformat(),
         )
-        # Saved so the quote survives reruns (e.g. clicking Download)
-        st.session_state.result = {
-            "inputs": inputs,
-            "id": quote.quote_id,
-            "budget": budget,
-            "totals": quote.calculate_totals(),
-            "receipt": quote.generate_receipt_text(),
-        }
+        try:
+            save_quote(quote.to_csv_row())
+        except ValueError as e:
+            st.error(str(e))
+        else:
+            # Saved so the quote survives reruns (e.g. clicking Download)
+            st.session_state.result = {
+                "inputs": inputs,
+                "id": quote.quote_id,
+                "budget": budget,
+                "totals": quote.calculate_totals(),
+                "receipt": quote.generate_receipt_text(),
+            }
 
 result = st.session_state.get("result")
 if result and result["inputs"] == inputs:
@@ -159,3 +169,6 @@ if result and result["inputs"] == inputs:
         file_name=f"{result['id']}_receipt.txt",
         width="stretch",
     )
+
+section("04", "Reports")
+show_reports()
