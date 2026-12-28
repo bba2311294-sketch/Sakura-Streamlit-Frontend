@@ -2,6 +2,8 @@ import streamlit as st
 import matplotlib.pyplot as plt
 from database import load_quotes, update_status
 
+CHART_WIDTH = 450  # pixels: lower = smaller graphs, higher = bigger
+
 STATUS_COLORS = {
     "Accepted" : "#B84E76",
     "Pending" : "#96243B",
@@ -15,7 +17,7 @@ def chart(data, title, ylabel, color="#B84E76"):
     data.plot(kind="bar", ax=ax, color=color)
     ax.set(title=title, ylabel=ylabel, xlabel="")
     fig.tight_layout()
-    st.pyplot(fig)
+    st.pyplot(fig, width=CHART_WIDTH)
     plt.close(fig)
 
 
@@ -49,7 +51,7 @@ def show_reports():
     )
     ax.set_title("Quotes share by status")
     fig.tight_layout()
-    st.pyplot(fig)
+    st.pyplot(fig, width=CHART_WIDTH)
     plt.close(fig)
 
     fig, ax = plt.subplots()
@@ -62,7 +64,7 @@ def show_reports():
     )
     ax.set_title("Accepted revenue share by category (PKR)")
     fig.tight_layout()
-    st.pyplot(fig)
+    st.pyplot(fig, width=CHART_WIDTH)
     plt.close(fig)
 
     qid = st.selectbox("Quote to update", df.Quote_ID)
