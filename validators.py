@@ -1,4 +1,5 @@
 import math
+from models import SERVICE_PACKAGES
 
 
 def validate_inputs(quote_id, client_name, client_email, budget_text):
@@ -23,6 +24,7 @@ def validate_inputs(quote_id, client_name, client_email, budget_text):
         errors.append("Budget must be a number (example: 50000).")
 
     return errors
+
 
 def get_package(code):
     try:
