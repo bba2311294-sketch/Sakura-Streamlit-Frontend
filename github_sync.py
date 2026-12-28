@@ -1,3 +1,4 @@
+#for updating new quotes in the csv
 import base64
 import requests
 import streamlit as st
