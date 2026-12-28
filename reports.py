@@ -70,7 +70,7 @@ def show_reports():
 
     qid = st.selectbox("Quote to update", df.Quote_ID)
     new = st.selectbox("New status", ["Accepted", "Pending", "Rejected"])
-   if st.button("Update status"):
+    if st.button("Update status"):
         update_status(qid, new)
         push_csv()
         st.rerun()
