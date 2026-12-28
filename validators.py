@@ -23,3 +23,9 @@ def validate_inputs(quote_id, client_name, client_email, budget_text):
         errors.append("Budget must be a number (example: 50000).")
 
     return errors
+
+def get_package(code):
+    try:
+        return SERVICE_PACKAGES[code.strip().upper()]
+    except KeyError:
+        raise ValueError(f"Unknown package code: {code}")
