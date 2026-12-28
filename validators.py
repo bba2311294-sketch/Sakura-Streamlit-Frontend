@@ -8,7 +8,7 @@ def validate_inputs(quote_id, client_name, client_email, budget_text):
     if quote_id.strip() == "":
         errors.append("Quote ID cannot be empty.")
     elif not quote_id.upper().startswith("SQ-"):
-        errors.append("Quote ID should start with SQ- (example: SQ-021).")
+        errors.append("Quote ID should start with SQ- (example: SQ-041).")
 
     if client_name.strip() == "":
         errors.append("Client Name cannot be empty.")
