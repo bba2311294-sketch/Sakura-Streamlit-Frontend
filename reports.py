@@ -3,14 +3,14 @@ import matplotlib.pyplot as plt
 from database import load_quotes, update_status
 
 STATUS_COLORS = {
-    "Accepted" : "#2E8B57",
-    "Pending" : "#E69F00",
-    "Rejected" : "#C0392B",
+    "Accepted" : "#B84E76",
+    "Pending" : "#96243B",
+    "Rejected" : "#5C3935",
 }
 
-CATEGORY_COLORS = ["#D96B9A", "#5B8FF9", "#5AD8A6", "#F6BD16", "#9270CA", "#6DC8EC"]
+CATEGORY_COLORS = ["#80414A", "#986669", "#B84E76", "#DF8DB1", "#5C3935", "#100D06"]
 
-def chart(data, title, ylabel, color="#4C72B0"):
+def chart(data, title, ylabel, color="#B84E76"):
     fig, ax = plt.subplots()
     data.plot(kind="bar", ax=ax, color=color)
     ax.set(title=title, ylabel=ylabel, xlabel="")
@@ -31,13 +31,13 @@ def show_reports():
         Conversion_pct=("Status", rate)))
     accepted_by_cat = df[df.Status == "Accepted"].groupby("Category").Total.sum()
     status_counts = df.Status.value_counts()
-    chart(accepted_by_cat, "Accepted revenue by category", "PKR", color="#D96B9A")
+    chart(accepted_by_cat, "Accepted revenue by category", "PKR", color="#B84E76")
     chart(status_counts, "Quotes by status", "Quotes",
-          color=[STATUS_COLORS.get(k, "#4C72B0") for k in status_counts.index])
+          color=[STATUS_COLORS.get(k, "#986669") for k in status_counts.index])
     chart(df.groupby("Discount_Pct").Status.apply(rate),
-          "Conversion by discount slab", "%", color="#3B82F6")
+          "Conversion by discount slab", "%", color="#DF8DB1")
     addons = df.assign(Addon=df.Addon.str.split(", ")).explode("Addon")
-    chart(addons.groupby("Addon").Status.apply(rate), "Conversion by add-on", "%", color="#8B5CF6")
+    chart(addons.groupby("Addon").Status.apply(rate), "Conversion by add-on", "%", color="#5C3935")
 
     fig, ax = plt.subplots()
     ax.pie(
@@ -45,7 +45,7 @@ def show_reports():
         labels=status_counts.index,
         autopct="%1.1f%%",
         startangle=90,
-        colors=[STATUS_COLORS.get(k, "#4C72B0") for k in status_counts.index],
+        colors=[STATUS_COLORS.get(k, "#986669") for k in status_counts.index],
     )
     ax.set_title("Quotes share by status")
     fig.tight_layout()
