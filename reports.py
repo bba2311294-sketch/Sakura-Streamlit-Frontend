@@ -13,12 +13,18 @@ STATUS_COLORS = {
 
 CATEGORY_COLORS = ["#80414A", "#986669", "#B84E76", "#DF8DB1", "#5C3935", "#100D06"]
 
+def show(fig):
+    # Centres each chart on the page
+    with st.container(horizontal_alignment="center"):
+        st.pyplot(fig, width=CHART_WIDTH)
+
+
 def chart(data, title, ylabel, color="#B84E76"):
     fig, ax = plt.subplots()
     data.plot(kind="bar", ax=ax, color=color)
     ax.set(title=title, ylabel=ylabel, xlabel="")
     fig.tight_layout()
-    st.pyplot(fig, width=CHART_WIDTH)
+    show(fig)
     plt.close(fig)
 
 
@@ -32,6 +38,7 @@ def show_reports():
     st.dataframe(df.groupby("Package").agg(
         Quotes=("Total", "size"), Average=("Total", "mean"),
         Conversion_pct=("Status", rate)))
+    st.markdown("<div style='height:3rem'></div>", unsafe_allow_html=True)  # gap
     accepted_by_cat = df[df.Status == "Accepted"].groupby("Category").Total.sum()
     status_counts = df.Status.value_counts()
     chart(accepted_by_cat, "Accepted revenue by category", "PKR", color="#B84E76")
@@ -52,7 +59,7 @@ def show_reports():
     )
     ax.set_title("Quotes share by status")
     fig.tight_layout()
-    st.pyplot(fig, width=CHART_WIDTH)
+    show(fig)
     plt.close(fig)
 
     fig, ax = plt.subplots()
@@ -65,7 +72,7 @@ def show_reports():
     )
     ax.set_title("Accepted revenue share by category (PKR)")
     fig.tight_layout()
-    st.pyplot(fig, width=CHART_WIDTH)
+    show(fig)
     plt.close(fig)
 
     qid = st.selectbox("Quote to update", df.Quote_ID)
