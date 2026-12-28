@@ -8,6 +8,8 @@ STATUS_COLORS = {
     "Rejected" : "#C0392B",
 }
 
+CATEGORY_COLORS = ["#D96B9A", "#5B8FF9", "#5AD8A6", "#F6BD16", "#9270CA", "#6DC8EC"]
+
 def chart(data, title, ylabel="#4C72B0"):
     fig, ax = plt.subplots()
     data.plot(kind="bar", ax=ax, color=color)
