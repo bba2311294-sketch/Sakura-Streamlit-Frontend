@@ -14,12 +14,11 @@ STATUS_COLORS = {
 CATEGORY_COLORS = ["#80414A", "#986669", "#B84E76", "#DF8DB1", "#5C3935", "#100D06"]
 
 def show(fig):
-    # Centres each chart on the page
     with st.container(horizontal_alignment="center"):
         st.pyplot(fig, width=CHART_WIDTH)
 
 
-def chart(data, title, ylabel, color="#B84E76"):
+def chart(data, title, ylabel, color="#B84E76", color="#DF8DB1", color="#5C3935"):
     fig, ax = plt.subplots()
     data.plot(kind="bar", ax=ax, color=color)
     ax.set(title=title, ylabel=ylabel, xlabel="")
