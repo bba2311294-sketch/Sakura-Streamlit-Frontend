@@ -1,5 +1,6 @@
 # Admin portal for Sakura management only. Run: streamlit run admin.py
 import streamlit as st
+import runpy
 from github_sync import pull_csv
 from reports import show_reports
 
@@ -19,4 +20,5 @@ if password != correct:
     st.stop()
 
 pull_csv()
+runpy.run_path("dashboard.py")
 show_reports()
