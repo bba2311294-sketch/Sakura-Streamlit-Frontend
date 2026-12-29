@@ -1,0 +1,5 @@
+1) Admin Portal: 
+- https://sakura-ap.streamlit.app/
+
+2) Frontend:
+- https://sakurafrontend.streamlit.app/
