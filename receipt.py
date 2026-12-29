@@ -1,6 +1,6 @@
 # Builds the formatted PDF receipt
 from fpdf import FPDF
-from models import ADD_ONS
+from models import ADD_ONS, valid_until
 
 
 def clean(text):
@@ -42,6 +42,7 @@ def build_pdf(quote):
 
     heading(f"Quote {quote.quote_id}")
     row("Date", quote.created_at)
+    row("Valid until", valid_until(quote.created_at))
     row("Client", quote.client_name)
     row("Email", quote.client_email)
 

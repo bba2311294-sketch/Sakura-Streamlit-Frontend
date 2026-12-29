@@ -1,5 +1,13 @@
 #ServicePackage
-from datetime import datetime
+from datetime import date, datetime, timedelta
+
+VALID_DAYS = 15  # how long a quote stays valid
+
+
+def valid_until(quote_date):
+    # "2026-12-29" becomes the date 15 days later
+    return date.fromisoformat(quote_date) + timedelta(days=VALID_DAYS)
+
 
 
 class ServicePackage:

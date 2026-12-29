@@ -3,6 +3,7 @@ import streamlit as st
 import runpy
 from github_sync import pull_csv
 from reports import show_reports
+from followup import show_followups
 
 st.set_page_config(page_title="Sakura Admin", page_icon="favicon.png", layout="wide")
 st.title("Sakura Admin Portal")
@@ -20,5 +21,6 @@ if password != correct:
     st.stop()
 
 pull_csv()
+show_followups()
 runpy.run_path("dashboard.py")
 show_reports()
