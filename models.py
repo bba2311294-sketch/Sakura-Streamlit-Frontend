@@ -147,7 +147,6 @@ class ClientQuote:
         receipt = receipt + "==================================================\n"
         receipt = receipt + f"TOTAL DUE  : PKR {t['grand_total']:,.2f}\n"
         receipt = receipt + "==================================================\n"
-        receipt = receipt + "Note: Sample/fictional client quote for BBA-A Capstone (Sakura Design Agency).\n"
 
         return receipt
 
