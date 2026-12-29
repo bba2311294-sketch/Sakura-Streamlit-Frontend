@@ -1,5 +1,5 @@
 Quote_ID,Date,Client Name,Package,Category,Base_Price,Addon,Addon_Price,Discount_Pct,Discount,Tax,Total,Status,Client_Budget,Promo_Code
-SQ-001,2026-07-05,Noor Bakehouse,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Accepted,0.0,
+SQ-001,2026-07-05,Noor Bakehouse,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Rejected,0.0,
 SQ-002,2026-07-09,Indus Bloom Skincare,LOGO,Logo Creation,25000.0,Rush Delivery,10000.0,0.0,0.0,5250.0,40250.0,Accepted,0.0,
 SQ-003,2026-07-16,Chai Junction Co,DIGI,Digital Design,60000.0,Brand Guidelines,15000.0,5.0,3750.0,10688.0,81938.0,Accepted,0.0,
 SQ-004,2026-07-20,Mehran Solar Works,BRAND,Brand Identity,70000.0,Brand Guidelines,15000.0,10.0,8500.0,11475.0,87975.0,Accepted,0.0,
