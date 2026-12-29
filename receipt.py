@@ -65,5 +65,4 @@ def build_pdf(quote):
 
     pdf.ln(8)
     pdf.set_font("Helvetica", "I", 9)
-    pdf.multi_cell(0, 5, "Sample/fictional quote for a BBA-A capstone project.")
     return bytes(pdf.output())
