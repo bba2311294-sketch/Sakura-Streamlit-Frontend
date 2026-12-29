@@ -4,7 +4,13 @@ CSV = "sakura_fictional_quotes.csv"
 
 
 def load_quotes():
-    return pd.read_csv(CSV, keep_default_na=False)
+    df = pd.read_csv(CSV, keep_default_na=False)
+    # Older quotes don't have these two columns yet
+    if "Client_Budget" not in df:
+        df["Client_Budget"] = 0.0
+    if "Promo_Code" not in df:
+        df["Promo_Code"] = ""
+    return df
 
 
 def next_id():
@@ -13,9 +19,10 @@ def next_id():
 
 
 def save_quote(row):
-    if row["Quote_ID"] in load_quotes()["Quote_ID"].values:
+    df = load_quotes()
+    if row["Quote_ID"] in df["Quote_ID"].values:
         raise ValueError(f"{row['Quote_ID']} already exists.")
-    pd.DataFrame([row]).to_csv(CSV, mode="a", header=False, index=False)
+    pd.concat([df, pd.DataFrame([row])]).to_csv(CSV, index=False)
 
 
 def update_status(quote_id, status):

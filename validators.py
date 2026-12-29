@@ -1,8 +1,8 @@
 import math
-from models import SERVICE_PACKAGES
+from models import SERVICE_PACKAGES, PROMO_CODES
 
 
-def validate_inputs(quote_id, client_name, client_email, budget_text):
+def validate_inputs(quote_id, client_name, client_email, budget_text, promo_code=""):
     errors = []
 
     if quote_id.strip() == "":
@@ -22,6 +22,9 @@ def validate_inputs(quote_id, client_name, client_email, budget_text):
             errors.append("Budget must be 0 or more.")
     except ValueError:
         errors.append("Budget must be a number (example: 50000).")
+
+    if promo_code.strip() and promo_code.strip().upper() not in PROMO_CODES:
+        errors.append("That promo code is not valid.")
 
     return errors
 

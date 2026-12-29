@@ -3,8 +3,8 @@ from datetime import date
 from models import SERVICE_PACKAGES, ADD_ONS, ClientQuote
 from validators import validate_inputs
 from database import next_id, save_quote
-from reports import show_reports
-from github_sync import push_csv
+from github_sync import pull_csv, push_csv
+from receipt import build_pdf
 
 st.set_page_config(page_title="Sakura Design Agency", page_icon="favicon.png", layout="centered")
 
@@ -96,56 +96,53 @@ st.markdown(f"""
 section("01", "Client details")
 col1, col2 = st.columns(2)
 with col1:
-    if "quote_id" not in st.session_state:
-        st.session_state.quote_id = next_id()
-    quote_id = st.text_input("Quote ID", key="quote_id")
-    st.button("New quote", on_click=lambda: st.session_state.update(quote_id=next_id()))
     client_name = st.text_input("Client name", placeholder="e.g., Noor Bakehouse")
     client_email = st.text_input("Client email", placeholder="e.g., noor@email.com")
 with col2:
     order_date = st.date_input("Order date", value=date.today(), format="DD/MM/YYYY")
-    status = st.selectbox("Status", ["Pending", "Accepted", "Rejected"])
     budget_text = st.text_input("Client budget in PKR (0 if none)", value="0")
+    promo_code = st.text_input("Promo code (optional)")
 
 section("02", "Package and add-ons")
 package_code = st.selectbox("Choose a package", list(SERVICE_PACKAGES.keys()))
 selected_addons = st.multiselect("Choose add-ons (optional)", list(ADD_ONS.keys()))
 
 # Used to hide an old quote once any input changes
-inputs = (quote_id, client_name, client_email, budget_text, order_date,
-          status, package_code, tuple(selected_addons))
+inputs = (client_name, client_email, budget_text, promo_code, order_date,
+          package_code, tuple(selected_addons))
 
 if st.button("Generate quote", type="primary", width="stretch"):
-    st.session_state.pop("result", None)
-    errors = validate_inputs(quote_id, client_name, client_email, budget_text)
+    old = st.session_state.get("result")
+    # "SQ-000" is a placeholder: the real code is assigned just before saving
+    errors = validate_inputs("SQ-000", client_name, client_email, budget_text, promo_code)
 
     if errors:
+        st.session_state.pop("result", None)
         st.error("Please fix these errors:\n\n" + "\n".join(f"- {e}" for e in errors))
-    else:
-        budget = float(budget_text)
+    elif not old or old["inputs"] != inputs:  # don't save the same quote twice
+        pull_csv()
         quote = ClientQuote(
-            quote_id=quote_id,
+            quote_id=next_id(),
             client_name=client_name,
             client_email=client_email,
             package=SERVICE_PACKAGES[package_code],
             selected_addons=selected_addons,
-            status=status,
-            client_budget=budget,
+            client_budget=float(budget_text),
             created_at=order_date.isoformat(),
+            promo_code=promo_code,
         )
         try:
             save_quote(quote.to_csv_row())
         except ValueError as e:
             st.error(str(e))
         else:
-            push_csv()
             # Saved so the quote survives reruns (e.g. clicking Download)
             st.session_state.result = {
                 "inputs": inputs,
                 "id": quote.quote_id,
-                "budget": budget,
                 "totals": quote.calculate_totals(),
-                "receipt": quote.generate_receipt_text(),
+                "pdf": build_pdf(quote),
+                "sent": push_csv(),
             }
 
 result = st.session_state.get("result")
@@ -153,24 +150,21 @@ if result and result["inputs"] == inputs:
     totals = result["totals"]
     section("03", "Your quote")
 
-    if result["budget"] > 0 and totals["grand_total"] > result["budget"]:
-        over = totals["grand_total"] - result["budget"]
-        st.warning(f"This quote is PKR {over:,.0f} over the client's budget.")
+    if result["sent"] is False:
+        st.warning("We could not send this quote to our team. Please contact us with your quote code.")
 
     st.markdown(f"""
+<div class="row"><span>Quote code</span><span>{result['id']}</span></div>
 <div class="row"><span>Subtotal</span><span>PKR {totals['subtotal']:,.0f}</span></div>
 <div class="row"><span>Discount</span><span>− PKR {totals['discount_amount']:,.0f}</span></div>
 <div class="row"><span>Tax (15%)</span><span>PKR {totals['tax_amount']:,.0f}</span></div>
 <div class="total">Total due<strong>PKR {totals['grand_total']:,.0f}</strong></div>
 """, unsafe_allow_html=True)
 
-    st.code(result["receipt"], language=None)
     st.download_button(
-        label="Download receipt (.txt)",
-        data=result["receipt"],
-        file_name=f"{result['id']}_receipt.txt",
+        label="Download receipt (PDF)",
+        data=result["pdf"],
+        file_name=f"{result['id']}_receipt.pdf",
+        mime="application/pdf",
         width="stretch",
     )
-
-section("04", "Reports")
-show_reports()

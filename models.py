@@ -46,15 +46,18 @@ ADD_ONS = {
 }
 
 TAX_RATE = 0.15 #15%sst
+PROMO_CODES = {"SAKURA5": 0.05}
+SUGGESTIONS = ["Brand Guidelines", "Stationery Set", "Social Media Kit", "Rush Delivery"]
 
 class ClientQuote:
-    def __init__(self, quote_id, client_name, client_email, package, selected_addons, status="Pending", client_budget=0.0, created_at=None):
+    def __init__(self, quote_id, client_name, client_email, package, selected_addons, status="Pending", client_budget=0.0, created_at=None, promo_code=""):
         self.quote_id = quote_id.strip().upper()
         self.client_name = client_name.strip()
         self.client_email = client_email.strip()
         self.package = package
         self.selected_addons = selected_addons
         self.status = status
+        self.promo_code = promo_code.strip().upper()
         self.client_budget = float(client_budget)
 
         if created_at is None:
@@ -82,9 +85,21 @@ class ClientQuote:
         else:
             return 0.0
 
+    def get_discount_rate(self):
+        # The client gets the bigger of the two discounts, never both
+        promo_rate = PROMO_CODES.get(self.promo_code, 0.0)
+        return max(self.get_bundle_discount_rate(), promo_rate)
+
+    def get_suggestion(self):
+        # First add-on the client has not already chosen
+        for addon in SUGGESTIONS:
+            if addon not in self.selected_addons:
+                return addon
+        return None
+
     def calculate_totals(self):
         subtotal = self.get_subtotal()
-        bundle_rate = self.get_bundle_discount_rate()
+        bundle_rate = self.get_discount_rate()
         discount_amount = round(subtotal * bundle_rate, 2)
 
         taxable_amount = subtotal - discount_amount
@@ -126,7 +141,7 @@ class ClientQuote:
         receipt = receipt + addons_str
         receipt = receipt + "--------------------------------------------------\n"
         receipt = receipt + f"Subtotal   : PKR {t['subtotal']:,.2f}\n"
-        receipt = receipt + f"Bundle Slab: {t['bundle_rate_pct']}%\n"
+        receipt = receipt + f"Discount % : {t['bundle_rate_pct']}%\n"
         receipt = receipt + f"Discount   : -PKR {t['discount_amount']:,.2f}\n"
         receipt = receipt + f"Tax (15%)  : PKR {t['tax_amount']:,.2f}\n"
         receipt = receipt + "==================================================\n"
@@ -158,6 +173,8 @@ class ClientQuote:
             "Tax": t["tax_amount"],
             "Total": t["grand_total"],
             "Status": self.status,
+            "Client_Budget": self.client_budget,
+            "Promo_Code": self.promo_code,
         }
 
     
