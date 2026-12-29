@@ -42,10 +42,10 @@ Do not commit `secrets.toml`. Without the GitHub settings, quotes are saved only
 
 ## Who built what
 
-Based on Git history. Members are listed by GitHub username.
+Based on Git history and team input.
 
 | Member | Features |
 |---|---|
-| `bba2311294-sketch` | Client app interface and theme, service packages, add-ons and price calculation, first version of input validation and GitHub sync, dev container |
-| `bba2311305-alt` | CSV storage and quote IDs, reports (quote table, recommendation, status updates), dashboard charts and filters, tests, sample quote data |
-| `Toobaabbasi35` | Admin portal and password login, PDF receipts, promo codes, 15-day quote validity and follow-up list, expanded GitHub sync |
+| Duaa Nawaid | Client app interface and theme, service packages and add-ons, first version of input validation and GitHub sync, dev container, admin portal and password login |
+| Ruqaiyah Shabbir | Price calculation, CSV storage and quote IDs, reports (quote table, recommendation, status updates), dashboard charts and filters, tests, sample quote data |
+| Tooba Abbasi | PDF receipts, promo codes, 15-day quote validity and follow-up list, expanded GitHub sync |
