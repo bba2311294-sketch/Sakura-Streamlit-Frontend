@@ -2,6 +2,7 @@ import streamlit as st
 import matplotlib.pyplot as plt
 from database import load_quotes, update_status
 from github_sync import pull_csv, push_csv
+from invoice import build_invoice
 
 CHART_WIDTH = 450  # pixels: lower = smaller graphs, higher = bigger
 
@@ -51,6 +52,9 @@ def show_quotes(table):
         if qid:
             extra = table[table.Quote_ID == qid].drop(columns=MAIN_COLUMNS).iloc[0]
             st.table({LABELS.get(k, k): str(v) if str(v) else "-" for k, v in extra.items()})
+            quote = table[table.Quote_ID == qid].iloc[0]
+            st.download_button("Download invoice (PDF)", data=build_invoice(quote),
+                               file_name=f"{qid}_admin_invoice.pdf", mime="application/pdf")
 
 
 def show_reports():
