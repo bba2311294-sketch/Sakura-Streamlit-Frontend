@@ -170,6 +170,7 @@ class ClientQuote:
             "Quote_ID": self.quote_id,
             "Date": self.created_at,
             "Client Name": self.client_name,
+            "Client_Email": self.client_email,
             "Package": self.package.code,
             "Category": self.package.category,
             "Base_Price": t["base_price"],

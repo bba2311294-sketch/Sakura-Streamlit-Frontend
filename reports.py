@@ -31,6 +31,28 @@ def rate(s):
     return (s == "Accepted").mean() * 100
 
 
+# Columns shown in the main table; everything else goes under "View details"
+MAIN_COLUMNS = ["Client Name", "Client_Email", "Package", "Total"]
+LABELS = {
+    "Quote_ID": "Quote ID", "Client Name": "Name", "Client_Email": "Email",
+    "Addon": "Add-on", "Total": "Total price (PKR)", "Base_Price": "Base price",
+    "Addon_Price": "Add-on price", "Discount_Pct": "Discount %",
+    "Client_Budget": "Client budget", "Promo_Code": "Promo code",
+    "Over_Budget_By": "Over budget by",
+}
+
+
+def show_quotes(table):
+    st.dataframe(table[MAIN_COLUMNS].rename(columns=LABELS), hide_index=True)
+    with st.expander("View details"):
+        names = dict(zip(table.Quote_ID, table["Client Name"]))
+        qid = st.selectbox("Select a quote", list(names),
+                           format_func=lambda q: f"{q} - {names[q]}")
+        if qid:
+            extra = table[table.Quote_ID == qid].drop(columns=MAIN_COLUMNS).iloc[0]
+            st.table({LABELS.get(k, k): str(v) if str(v) else "-" for k, v in extra.items()})
+
+
 def show_reports():
     df = load_quotes()
 
@@ -38,7 +60,7 @@ def show_reports():
     table = df.copy()
     over = (table.Total - table.Client_Budget).clip(lower=0)
     table["Over_Budget_By"] = over.where(table.Client_Budget > 0, 0)
-    st.dataframe(table, hide_index=True)
+    show_quotes(table)
 
     st.subheader("Recommendation")
     used = df.assign(Addon=df.Addon.str.split(", ")).explode("Addon")

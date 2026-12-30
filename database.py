@@ -5,7 +5,9 @@ CSV = "sakura_fictional_quotes.csv"
 
 def load_quotes():
     df = pd.read_csv(CSV, keep_default_na=False)
-    # Older quotes don't have these two columns yet
+    # Older quotes don't have these columns yet
+    if "Client_Email" not in df:
+        df["Client_Email"] = ""
     if "Client_Budget" not in df:
         df["Client_Budget"] = 0.0
     if "Promo_Code" not in df:
