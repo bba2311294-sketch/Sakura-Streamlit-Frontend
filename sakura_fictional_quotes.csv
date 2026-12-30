@@ -1,56 +1,55 @@
-Quote_ID,Date,Client Name,Package,Category,Base_Price,Addon,Addon_Price,Discount_Pct,Discount,Tax,Total,Status,Client_Budget,Promo_Code
-SQ-001,2026-07-05,Noor Bakehouse,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Rejected,0.0,
-SQ-002,2026-07-09,Indus Bloom Skincare,LOGO,Logo Creation,25000.0,Rush Delivery,10000.0,0.0,0.0,5250.0,40250.0,Accepted,0.0,
-SQ-003,2026-07-16,Chai Junction Co,DIGI,Digital Design,60000.0,Brand Guidelines,15000.0,5.0,3750.0,10688.0,81938.0,Accepted,0.0,
-SQ-004,2026-07-20,Mehran Solar Works,BRAND,Brand Identity,70000.0,Brand Guidelines,15000.0,10.0,8500.0,11475.0,87975.0,Accepted,0.0,
-SQ-005,2026-07-22,Zarya Fragrances,LOGO,Logo Creation,25000.0,Rush Delivery,10000.0,0.0,0.0,5250.0,40250.0,Accepted,0.0,
-SQ-006,2026-07-28,Blue Kite Learning,BRAND,Brand Identity,70000.0,Rush Delivery,10000.0,10.0,8000.0,10800.0,82800.0,Rejected,0.0,
-SQ-007,2026-07-30,Saffron Table,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Accepted,0.0,
-SQ-008,2026-08-04,Urban Peepal Studio,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Pending,0.0,
-SQ-009,2026-08-07,Marigold Events,BRAND,Brand Identity,70000.0,Brand Guidelines,15000.0,10.0,8500.0,11475.0,87975.0,Accepted,0.0,
-SQ-010,2026-08-10,Kinara Coffee,LOGO,Logo Creation,25000.0,Rush Delivery,10000.0,0.0,0.0,5250.0,40250.0,Pending,0.0,
-SQ-011,2026-08-17,Lumen Health Clinic,BRAND,Brand Identity,70000.0,Stationery Set,8000.0,5.0,3900.0,11115.0,85215.0,Pending,0.0,
-SQ-012,2026-08-21,Rangrez Apparel,PACK,Packaging Design,45000.0,Stationery Set,8000.0,5.0,2650.0,7552.0,57902.0,Pending,0.0,
-SQ-013,2026-08-23,Orchid Lane Salon,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Pending,0.0,
-SQ-014,2026-08-28,Pebble & Pine Decor,LOGO,Logo Creation,25000.0,Social Media Kit,12000.0,0.0,0.0,5550.0,42550.0,Pending,0.0,
-SQ-015,2026-08-30,Tez Couriers Hub,PACK,Packaging Design,45000.0,Social Media Kit,12000.0,5.0,2850.0,8122.0,62272.0,Pending,0.0,
-SQ-016,2026-09-05,Gulmohar Organics,LOGO,Logo Creation,25000.0,Stationery Set,8000.0,0.0,0.0,4950.0,37950.0,Accepted,0.0,
-SQ-017,2026-09-07,Cedar Ridge Realty,LOGO,Logo Creation,25000.0,Stationery Set,8000.0,0.0,0.0,4950.0,37950.0,Accepted,0.0,
-SQ-018,2026-09-13,Mitti Home Ceramics,PACK,Packaging Design,45000.0,Rush Delivery,10000.0,5.0,2750.0,7838.0,60088.0,Pending,0.0,
-SQ-019,2026-09-18,Sitara Sweets,LOGO,Logo Creation,25000.0,Social Media Kit,12000.0,0.0,0.0,5550.0,42550.0,Pending,0.0,
-SQ-020,2026-09-22,Harbour Fizz Drinks,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Rejected,0.0,
-SQ-021,2026-09-25,Paper Falcon Books,BRAND,Brand Identity,70000.0,None,0.0,5.0,3500.0,9975.0,76475.0,Accepted,0.0,
-SQ-022,2026-09-30,Neem Valley Foods,BRAND,Brand Identity,70000.0,Stationery Set,8000.0,5.0,3900.0,11115.0,85215.0,Accepted,0.0,
-SQ-023,2026-10-04,Velvet Anar Boutique,DIGI,Digital Design,60000.0,Social Media Kit,12000.0,5.0,3600.0,10260.0,78660.0,Accepted,0.0,
-SQ-024,2026-10-05,Sprout Kids Wear,LOGO,Logo Creation,25000.0,Rush Delivery,10000.0,0.0,0.0,5250.0,40250.0,Accepted,0.0,
-SQ-025,2026-10-10,Copper Lantern Cafe,LOGO,Logo Creation,25000.0,Social Media Kit,12000.0,0.0,0.0,5550.0,42550.0,Accepted,0.0,
-SQ-026,2026-10-16,Daryaa Travel Co,LOGO,Logo Creation,25000.0,Stationery Set,8000.0,0.0,0.0,4950.0,37950.0,Accepted,0.0,
-SQ-027,2026-10-20,Jasmine Loom Textiles,BRAND,Brand Identity,70000.0,Social Media Kit,12000.0,10.0,8200.0,11070.0,84870.0,Rejected,0.0,
-SQ-028,2026-10-23,Pixel Sparrow Apps,PACK,Packaging Design,45000.0,Social Media Kit,12000.0,5.0,2850.0,8122.0,62272.0,Pending,0.0,
-SQ-029,2026-10-26,Olive Crate Grocers,BRAND,Brand Identity,70000.0,Stationery Set,8000.0,5.0,3900.0,11115.0,85215.0,Rejected,0.0,
-SQ-030,2026-10-30,Moonlit Candle Co,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Accepted,0.0,
-SQ-031,2026-11-04,Kahani Jewels,LOGO,Logo Creation,25000.0,Rush Delivery,10000.0,0.0,0.0,5250.0,40250.0,Accepted,0.0,
-SQ-032,2026-11-08,Green Rickshaw Rentals,LOGO,Logo Creation,25000.0,Stationery Set,8000.0,0.0,0.0,4950.0,37950.0,Pending,0.0,
-SQ-033,2026-11-10,Almond Grove Bakery,DIGI,Digital Design,60000.0,Rush Delivery,10000.0,5.0,3500.0,9975.0,76475.0,Rejected,0.0,
-SQ-034,2026-11-17,Skyline Fit Gym,BRAND,Brand Identity,70000.0,Rush Delivery,10000.0,10.0,8000.0,10800.0,82800.0,Accepted,0.0,
-SQ-035,2026-11-18,Rosewater Weddings,LOGO,Logo Creation,25000.0,Stationery Set,8000.0,0.0,0.0,4950.0,37950.0,Pending,0.0,
-SQ-036,2026-11-22,Banyan Legal Associates,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Accepted,0.0,
-SQ-037,2026-11-27,Citrus Pop Juices,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Accepted,0.0,
-SQ-038,2026-11-30,Ember Grill House,BRAND,Brand Identity,70000.0,Social Media Kit,12000.0,10.0,8200.0,11070.0,84870.0,Pending,0.0,
-SQ-039,2026-12-06,Cloudnine Pet Care,PACK,Packaging Design,45000.0,Rush Delivery,10000.0,5.0,2750.0,7838.0,60088.0,Accepted,0.0,
-SQ-040,2026-12-08,Ajrak Lane Crafts,DIGI,Digital Design,60000.0,Rush Delivery,10000.0,5.0,3500.0,9975.0,76475.0,Accepted,0.0,
-SQ-041,2026-12-28,Shalimar Garden,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Accepted,0.0,
-SQ-042,2026-12-28,Rare Renegade,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Rejected,0.0,
-SQ-045,2026-12-29,tooba,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Pending,0.0,
-SQ-046,2026-12-29,tooba,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Pending,0.0,
-SQ-047,2026-12-29,tooba,DIGI,Digital Design,60000.0,Brand Guidelines,15000.0,5.0,3750.0,10687.5,81937.5,Rejected,0.0,
-SQ-048,2026-12-29,RBC,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Pending,0.0,
-SQ-049,2026-12-29,Rafael Cakehouse,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Pending,30000.0,
-SQ-050,2026-12-29,Tooba,BRAND,Brand Identity,70000.0,Social Media Kit,12000.0,10.0,8200.0,11070.0,84870.0,Pending,50000.0,
-SQ-051,2026-12-29,Noor,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Pending,78999.0,
-SQ-052,2026-12-29,Poppy Playtime,LOGO,Logo Creation,25000.0,Rush Delivery,10000.0,0.0,0.0,5250.0,40250.0,Pending,80000.0,
-SQ-053,2026-12-29,Fazalsons,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Pending,9500.0,
-SQ-054,2026-12-29,Macy's Bathshop,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Pending,5666.0,
-SQ-055,2026-12-30,duwi,BRAND,Brand Identity,70000.0,Brand Guidelines,15000.0,10.0,8500.0,11475.0,87975.0,Pending,75000.0,
-SQ-056,2026-12-30,y,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Pending,0.0,
-SQ-057,2026-12-30,Younus Bashir,PACK,Packaging,45000.0,Stationery Set,8000.0,5.0,2650.0,7552.5,57902.5,Pending,80000.0,
+Quote_ID,Date,Client Name,Package,Category,Base_Price,Addon,Addon_Price,Discount_Pct,Discount,Tax,Total,Status,Client_Budget,Promo_Code,Client_Email
+SQ-001,2026-07-05,Noor Bakehouse,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Rejected,0.0,,noor.bakehouse@example.com
+SQ-002,2026-07-09,Indus Bloom Skincare,LOGO,Logo Creation,25000.0,Rush Delivery,10000.0,0.0,0.0,5250.0,40250.0,Accepted,0.0,,indus.bloom.skincare@example.com
+SQ-003,2026-07-16,Chai Junction Co,DIGI,Digital Design,60000.0,Brand Guidelines,15000.0,5.0,3750.0,10688.0,81938.0,Accepted,0.0,,chai.junction.co@example.com
+SQ-004,2026-07-20,Mehran Solar Works,BRAND,Brand Identity,70000.0,Brand Guidelines,15000.0,10.0,8500.0,11475.0,87975.0,Accepted,0.0,,mehran.solar.works@example.com
+SQ-005,2026-07-22,Zarya Fragrances,LOGO,Logo Creation,25000.0,Rush Delivery,10000.0,0.0,0.0,5250.0,40250.0,Accepted,0.0,,zarya.fragrances@example.com
+SQ-006,2026-07-28,Blue Kite Learning,BRAND,Brand Identity,70000.0,Rush Delivery,10000.0,10.0,8000.0,10800.0,82800.0,Rejected,0.0,,blue.kite.learning@example.com
+SQ-007,2026-07-30,Saffron Table,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Accepted,0.0,,saffron.table@example.com
+SQ-008,2026-08-04,Urban Peepal Studio,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Pending,0.0,,urban.peepal.studio@example.com
+SQ-009,2026-08-07,Marigold Events,BRAND,Brand Identity,70000.0,Brand Guidelines,15000.0,10.0,8500.0,11475.0,87975.0,Accepted,0.0,,marigold.events@example.com
+SQ-010,2026-08-10,Kinara Coffee,LOGO,Logo Creation,25000.0,Rush Delivery,10000.0,0.0,0.0,5250.0,40250.0,Pending,0.0,,kinara.coffee@example.com
+SQ-011,2026-08-17,Lumen Health Clinic,BRAND,Brand Identity,70000.0,Stationery Set,8000.0,5.0,3900.0,11115.0,85215.0,Pending,0.0,,lumen.health.clinic@example.com
+SQ-012,2026-08-21,Rangrez Apparel,PACK,Packaging Design,45000.0,Stationery Set,8000.0,5.0,2650.0,7552.0,57902.0,Pending,0.0,,rangrez.apparel@example.com
+SQ-013,2026-08-23,Orchid Lane Salon,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Pending,0.0,,orchid.lane.salon@example.com
+SQ-014,2026-08-28,Pebble & Pine Decor,LOGO,Logo Creation,25000.0,Social Media Kit,12000.0,0.0,0.0,5550.0,42550.0,Pending,0.0,,pebble.pine.decor@example.com
+SQ-015,2026-08-30,Tez Couriers Hub,PACK,Packaging Design,45000.0,Social Media Kit,12000.0,5.0,2850.0,8122.0,62272.0,Pending,0.0,,tez.couriers.hub@example.com
+SQ-016,2026-09-05,Gulmohar Organics,LOGO,Logo Creation,25000.0,Stationery Set,8000.0,0.0,0.0,4950.0,37950.0,Accepted,0.0,,gulmohar.organics@example.com
+SQ-017,2026-09-07,Cedar Ridge Realty,LOGO,Logo Creation,25000.0,Stationery Set,8000.0,0.0,0.0,4950.0,37950.0,Accepted,0.0,,cedar.ridge.realty@example.com
+SQ-018,2026-09-13,Mitti Home Ceramics,PACK,Packaging Design,45000.0,Rush Delivery,10000.0,5.0,2750.0,7838.0,60088.0,Pending,0.0,,mitti.home.ceramics@example.com
+SQ-019,2026-09-18,Sitara Sweets,LOGO,Logo Creation,25000.0,Social Media Kit,12000.0,0.0,0.0,5550.0,42550.0,Pending,0.0,,sitara.sweets@example.com
+SQ-020,2026-09-22,Harbour Fizz Drinks,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Rejected,0.0,,harbour.fizz.drinks@example.com
+SQ-021,2026-09-25,Paper Falcon Books,BRAND,Brand Identity,70000.0,None,0.0,5.0,3500.0,9975.0,76475.0,Accepted,0.0,,paper.falcon.books@example.com
+SQ-022,2026-09-30,Neem Valley Foods,BRAND,Brand Identity,70000.0,Stationery Set,8000.0,5.0,3900.0,11115.0,85215.0,Accepted,0.0,,neem.valley.foods@example.com
+SQ-023,2026-10-04,Velvet Anar Boutique,DIGI,Digital Design,60000.0,Social Media Kit,12000.0,5.0,3600.0,10260.0,78660.0,Accepted,0.0,,velvet.anar.boutique@example.com
+SQ-024,2026-10-05,Sprout Kids Wear,LOGO,Logo Creation,25000.0,Rush Delivery,10000.0,0.0,0.0,5250.0,40250.0,Accepted,0.0,,sprout.kids.wear@example.com
+SQ-025,2026-10-10,Copper Lantern Cafe,LOGO,Logo Creation,25000.0,Social Media Kit,12000.0,0.0,0.0,5550.0,42550.0,Accepted,0.0,,copper.lantern.cafe@example.com
+SQ-026,2026-10-16,Daryaa Travel Co,LOGO,Logo Creation,25000.0,Stationery Set,8000.0,0.0,0.0,4950.0,37950.0,Accepted,0.0,,daryaa.travel.co@example.com
+SQ-027,2026-10-20,Jasmine Loom Textiles,BRAND,Brand Identity,70000.0,Social Media Kit,12000.0,10.0,8200.0,11070.0,84870.0,Rejected,0.0,,jasmine.loom.textiles@example.com
+SQ-028,2026-10-23,Pixel Sparrow Apps,PACK,Packaging Design,45000.0,Social Media Kit,12000.0,5.0,2850.0,8122.0,62272.0,Pending,0.0,,pixel.sparrow.apps@example.com
+SQ-029,2026-10-26,Olive Crate Grocers,BRAND,Brand Identity,70000.0,Stationery Set,8000.0,5.0,3900.0,11115.0,85215.0,Rejected,0.0,,olive.crate.grocers@example.com
+SQ-030,2026-10-30,Moonlit Candle Co,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Accepted,0.0,,moonlit.candle.co@example.com
+SQ-031,2026-11-04,Kahani Jewels,LOGO,Logo Creation,25000.0,Rush Delivery,10000.0,0.0,0.0,5250.0,40250.0,Accepted,0.0,,kahani.jewels@example.com
+SQ-032,2026-11-08,Green Rickshaw Rentals,LOGO,Logo Creation,25000.0,Stationery Set,8000.0,0.0,0.0,4950.0,37950.0,Pending,0.0,,green.rickshaw.rentals@example.com
+SQ-033,2026-11-10,Almond Grove Bakery,DIGI,Digital Design,60000.0,Rush Delivery,10000.0,5.0,3500.0,9975.0,76475.0,Rejected,0.0,,almond.grove.bakery@example.com
+SQ-034,2026-11-17,Skyline Fit Gym,BRAND,Brand Identity,70000.0,Rush Delivery,10000.0,10.0,8000.0,10800.0,82800.0,Accepted,0.0,,skyline.fit.gym@example.com
+SQ-035,2026-11-18,Rosewater Weddings,LOGO,Logo Creation,25000.0,Stationery Set,8000.0,0.0,0.0,4950.0,37950.0,Pending,0.0,,rosewater.weddings@example.com
+SQ-036,2026-11-22,Banyan Legal Associates,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Accepted,0.0,,banyan.legal.associates@example.com
+SQ-037,2026-11-27,Citrus Pop Juices,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Accepted,0.0,,citrus.pop.juices@example.com
+SQ-038,2026-11-30,Ember Grill House,BRAND,Brand Identity,70000.0,Social Media Kit,12000.0,10.0,8200.0,11070.0,84870.0,Pending,0.0,,ember.grill.house@example.com
+SQ-039,2026-12-06,Cloudnine Pet Care,PACK,Packaging Design,45000.0,Rush Delivery,10000.0,5.0,2750.0,7838.0,60088.0,Accepted,0.0,,cloudnine.pet.care@example.com
+SQ-040,2026-12-08,Ajrak Lane Crafts,DIGI,Digital Design,60000.0,Rush Delivery,10000.0,5.0,3500.0,9975.0,76475.0,Accepted,0.0,,ajrak.lane.crafts@example.com
+SQ-041,2026-12-28,Shalimar Garden,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Accepted,0.0,,
+SQ-042,2026-12-28,Rare Renegade,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Rejected,0.0,,
+SQ-045,2026-12-29,tooba,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Pending,0.0,,
+SQ-046,2026-12-29,tooba,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Pending,0.0,,
+SQ-047,2026-12-29,tooba,DIGI,Digital Design,60000.0,Brand Guidelines,15000.0,5.0,3750.0,10687.5,81937.5,Rejected,0.0,,
+SQ-048,2026-12-29,RBC,LOGO,Logo Creation,25000.0,Brand Guidelines,15000.0,0.0,0.0,6000.0,46000.0,Pending,0.0,,
+SQ-049,2026-12-29,Rafael Cakehouse,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Pending,30000.0,,
+SQ-050,2026-12-29,Tooba,BRAND,Brand Identity,70000.0,Social Media Kit,12000.0,10.0,8200.0,11070.0,84870.0,Pending,50000.0,,
+SQ-051,2026-12-29,Noor,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Pending,78999.0,,
+SQ-052,2026-12-29,Poppy Playtime,LOGO,Logo Creation,25000.0,Rush Delivery,10000.0,0.0,0.0,5250.0,40250.0,Pending,80000.0,,
+SQ-053,2026-12-29,Fazalsons,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Pending,9500.0,,
+SQ-054,2026-12-29,Macy's Bathshop,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Pending,5666.0,,
+SQ-055,2026-12-30,duwi,BRAND,Brand Identity,70000.0,Brand Guidelines,15000.0,10.0,8500.0,11475.0,87975.0,Pending,75000.0,,
+SQ-056,2026-12-30,y,LOGO,Logo Creation,25000.0,None,0.0,0.0,0.0,3750.0,28750.0,Pending,0.0,,
