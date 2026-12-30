@@ -111,7 +111,7 @@ selected_addons = st.multiselect("Choose add-ons (optional)", list(ADD_ONS.keys(
 inputs = (client_name, client_email, budget_text, promo_code, order_date,
           package_code, tuple(selected_addons))
 
-if st.button("Generate quote", type="primary", width="stretch"):
+if st.button("Generate quote", type="primary", use_container_width=True):
     old = st.session_state.get("result")
     # "SQ-000" is a placeholder: the real code is assigned just before saving
     errors = validate_inputs("SQ-000", client_name, client_email, budget_text, promo_code)
