@@ -6,3 +6,34 @@
 
 3) Business Background For Ref:
 - https://sakuraa.framer.website/
+
+4) to open on jupyter:
+- %pip install -r requirements.txt
+import subprocess, sys
+app = subprocess.Popen([sys.executable, "-m", "streamlit", "run", "app.py",
+                        "--server.port", "8888"])
+- import subprocess, sys, time
+
+# stop the copy started earlier from this notebook, if any
+if "app" in globals():
+    app.terminate()
+    app.wait()
+
+log = open("streamlit_log.txt", "w")
+app = subprocess.Popen(
+    [sys.executable, "-m", "streamlit", "run", "app.py",
+     "--server.port", "8501", "--server.headless", "true"],
+    stdout=log, stderr=subprocess.STDOUT)
+
+time.sleep(15)
+print("Still running" if app.poll() is None else "Stopped")
+print(open("streamlit_log.txt").read())
+
+
+5) to open on terminal:
+- Open the folder in File Explorer (or Finder), then open a terminal there. On Windows, type cmd in the address bar and press Enter.
+
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+
+It opens at http://localhost:8501. Press Ctrl+C to stop. 
